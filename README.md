@@ -9,6 +9,8 @@ RBP is currently known to work with the following requirements:
 - Node 24.14.1
 - NPM 11.11.0
 
+On Linux and macOS, the shell scripts can bootstrap Maven 3.9.14 into `.utilities/tools/` if `mvn` is not already available on `PATH`.
+
 ## Building locally
 
 Assuming you have the above requirements in place, to get started open a terminal/command line window and follow these instructions:

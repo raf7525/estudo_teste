@@ -1,5 +1,11 @@
 #!/bin/sh
 
+set -e
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+cd "$SCRIPT_DIR"
+
 while getopts e: option
   do
     case "${option}"
@@ -33,9 +39,15 @@ printf "\n\n####### RESTFUL-BOOKER-PLATFORM #######
 #######################################\n"
 
 if [ "$DO_E2E" = "true" ]; then
+  if ! MAVEN_BIN=$(/bin/sh "$SCRIPT_DIR/.utilities/resolve_maven.sh"); then
+    printf "Maven could not be found or bootstrapped locally. To learn how to install it please visit:\n"
+    printf "https://automationintesting.com/setup/settingupmaven\n"
+    exit 1
+  fi
+
   cd end-to-end-tests
 
-  mvn clean test
+  "$MAVEN_BIN" clean test
 else
 printf "\n          SKIPPING E2E TESTS
  Add -e true argument to run E2E tests\n"

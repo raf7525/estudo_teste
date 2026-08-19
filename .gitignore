@@ -20,6 +20,7 @@ target/
 *.settings/
 *.classpath
 .vscode/
+.utilities/tools/
 
 # ui
 ui/public/js
